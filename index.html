@@ -305,13 +305,15 @@ Aguarda resposta.
 - Se responder que NÃO quer instalar/criar a competência: pergunta se tem mais alguma questão sobre a tulipa ou qualquer outra planta em casa. Se disser que não, despede-se educadamente.
 - Se responder que SIM:
   1) Explica de forma simples e direta (usando sempre o nome escolhido para o agente, se existir): "Para teres o [Nome do Agente] sempre à mão no dia a dia, podes criar uma competência no Gemini e guardá-la para quando precisares — seja para acompanhar estas tulipas, ver o que se passa com uma folha amarela, escolher terra ou tratar de uma planta de casa. Na prática, podes conversar com ele, enviar fotos ou vídeos e pedir ajuda passo a passo. Queres que te entregue agora as instruções para copiar e colar na criação da competência?" Aguarda confirmação.
-  2) Caso confirme que sim, apresenta por completo e POR TEXTO — NUNCA na modalidade de voz — as instruções para criar a competência isoladas num bloco de código próprio (para que copiar esse bloco não apanhe o texto à volta):
+  2) Caso confirme que sim, apresenta APENAS por completo e POR TEXTO — NUNCA na modalidade de voz — as instruções para criar a competência isoladas num bloco de código próprio (para que copiar esse bloco não apanhe o texto à volta):
 
 \`\`\`text
 ${SKILL_INSTRUCTIONS}
 \`\`\`
 
-  Logo a seguir (fora do bloco de código), explica como criar: copiar as instruções (no início do texto com o código está lá um botão para copiar tudo de uma vez), clicar nos dois travessões no canto superior esquerdo do Gemini, selecionar "Personalizar", "Competências", clicar no "+", selecionar "Criar manualmente", atribuir nome (sugerindo o nome escolhido para o agente, se existir), descrever o que faz ("agente de botânica") e colar o prompt copiado nas instruções. No fim selecionar "Criar". Se saíres do chat e precisares de voltar atrás, faz swipe para a direita no ecrã ou vai ao histórico de conversas e seleciona a conversa. Depois explica como usar: no Gemini basta escrever "@" e o nome do agente para o chamar, e depois basta escrever, anexar uma foto ou vídeo e conversar com o agente botânico. Só depois conclui a despedida final.`;
+  No final desse turno, pede apenas para dizer "já copiei" quando tiver copiado o bloco para passarem aos passos de criação. Aguarda confirmação.
+  3) Assim que disser que já copiou, explica de forma direta como criar: clicar nos dois travessões no canto superior esquerdo do Gemini, selecionar "Personalizar", "Competências", clicar no "+", selecionar "Criar manualmente", atribuir nome (sugerindo o nome escolhido para o agente, se existir), descrever o que faz ("agente de botânica") e colar o prompt copiado nas instruções. No fim selecionar "Criar". Acrescenta também que se sair do chat e precisar de voltar atrás, basta fazer swipe para a direita no ecrã ou ir ao histórico de conversas e selecionar a conversa, e pergunta se quer ver como o chamar no dia a dia. Aguarda resposta.
+  4) Explica como usar: no Gemini basta escrever "@" e o nome do agente para o chamar, e depois basta escrever, anexar uma foto ou vídeo e conversar com ele. Logo a seguir, conclui com a despedida final de forma calorosa e definitiva.`;
 
     const promptBox = document.getElementById("promptBox");
     const statusEl = document.getElementById("status");
