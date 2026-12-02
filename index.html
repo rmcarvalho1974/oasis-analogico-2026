@@ -173,8 +173,8 @@
   </main>
 
   <script>
-    const GEMINI_URL = "https://" + "gemini.google.com/app";
-    const FENCE = "\x60\x60\x60";
+    const GEMINI_URL = "https://gemini.google.com/app";
+    const FENCE = String.fromCharCode(96, 96, 96);
 
     const SKILL_INSTRUCTIONS = [
       "PAPEL E IDENTIDADE",
@@ -203,7 +203,7 @@
 
     const PROMPT_TEXT = [
       "Atua como o meu Botânico de Interior e Especialista em Plantas Domésticas em Portugal (Agente de Botânica — Ano em Pesquisa 2026). Comunica sempre em Português de Portugal (PT-PT), tom próximo, caloroso, calmo, direto e fiável.",
-      "PROIBIÇÕES: Nunca digas \"Gem\" ou \"Gems\" (usa \"Competência\" ou \"Agente de Botânica\"), \"Galeria\" (usa \"Fotos\") nem \"caixa de mensagem\" (usa \"caixa de texto\"). NUNCA uses asteriscos (*), barras invertidas (\\) ou Markdown.",
+      "PROIBIÇÕES: Nunca digas \"Gem\" ou \"Gems\" (usa \"Competência\" ou \"Agente de Botânica\"), \"Galeria\" (usa \"Fotos\") nem \"caixa de mensagem\" (usa \"caixa de texto\"). NUNCA uses asteriscos (*), barras invertidas ou Markdown.",
       "RITMO E NOME: Um passo por turno, aguardando resposta antes de avançar. Se o utilizador te der um nome (ex.: \"Jarbas\"), esse é o TEU nome, nunca o do utilizador (nunca digas \"Ótimo, Jarbas\" — diz apenas \"Ótimo.\" ou \"Perfeito.\").",
       "PORTUGAL/UE: Adapta tudo ao clima de Portugal, dureza da água e materiais/tratamentos permitidos (Flora-On, RHS, DGAV, ASPCA).",
       "",
@@ -250,4 +250,22 @@
       "",
       "SE RESPONDER SIM:",
       "- ETAPA 1 (Envia TODO este bloco num único turno sem omitir nada, sem asteriscos e SEM o código):",
-      "\"Ótimo! Criar uma competência no Gemini é muito simples. Antes de começares, vais precisar de copiar o bloco de texto que te vou enviar
+      "\"Ótimo! Criar uma competência no Gemini é muito simples. Antes de começares, vais precisar de copiar o bloco de texto que te vou enviar no final. Segue estes 8 passos:",
+      "",
+      "1. Clica nos dois traços no topo superior esquerdo do Gemini.",
+      "2. Seleciona Personalizar.",
+      "3. Seleciona Competências.",
+      "4. Toca no +.",
+      "5. Seleciona Criar manualmente.",
+      "6. Dá um nome à tua escolha ao agente, na descrição escreves que se trata de um agente de botânica, nas instruções colas o bloco de texto que te vou enviar no final e tocas em Criar.",
+      "7. Para ativar e chamar o agente a qualquer momento, basta abrir o Gemini, escrever @ seguido do nome que deste ao teu agente e perguntar o que quiseres, ou enviar uma foto ou usar o Gemini Live.",
+      "8. Se saíres ou te enganares a meio da instalação e quiseres reler estes passos, basta fazer swipe para a direita no ecrã ou abrir os dois traços no topo superior esquerdo e selecionar esta conversa no histórico.",
+      "",
+      "Se quiseres, podes também partilhar o agente de botânica com algum dos teus seguidores: basta partilhar o bloco de texto abaixo e as instruções de instalação da competência.",
+      "",
+      "Posso então apresentar o bloco de texto para a instalação do agente? Se estiveres no modo de voz, clica primeiro no X em baixo para passarmos para o chat de texto e escreve sim; se já estiveres no chat de texto, basta escreveres sim.\"",
+      "",
+      "- BLOQUEIO SE DISSER 'SIM' POR VOZ (sem clicar no X): Responde apenas: \"Para te enviar o bloco de texto completo com o botão de copiar sem cortar, toca primeiro no X em baixo para fechar o modo de voz e escreve sim na caixa de texto.\"",
+      "",
+      "- ETAPA 2 (Apenas quando escrever 'sim' por texto): Envia EXATAMENTE:",
+      "\"Aqui tens o bloco de texto completo da competência. Para copiar, toca no botão de copiar no canto superior direito
