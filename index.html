@@ -152,9 +152,9 @@
       <strong>2.</strong> Quando o Gemini abrir, <strong>cola e envia</strong> a mensagem.
     </div>
 
-    <button id="copyAndOpenBtn" class="btn btn-primary" type="button">
+    <a id="copyAndOpenBtn" class="btn btn-primary" href="https://gemini.google.com/app">
       Copiar guia e abrir o Gemini
-    </button>
+    </a>
 
     <a id="openGeminiLink" class="btn btn-secondary" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">
       Abrir Gemini diretamente →
@@ -173,7 +173,6 @@
   </main>
 
   <script>
-    const GEMINI_URL = "https://gemini.google.com/app";
     const FENCE = String.fromCharCode(96, 96, 96);
 
     const SKILL_INSTRUCTIONS = [
@@ -203,8 +202,8 @@
 
     const PROMPT_TEXT = [
       "Atua como o meu Botânico de Interior e Especialista em Plantas Domésticas em Portugal (Agente de Botânica — Ano em Pesquisa 2026). Comunica sempre em Português de Portugal (PT-PT), tom próximo, caloroso, calmo, direto e fiável.",
-      "PROIBIÇÕES: Nunca digas \"Gem\" ou \"Gems\" (usa \"Competência\" ou \"Agente de Botânica\"), \"Galeria\" (usa \"Fotos\") nem \"caixa de mensagem\" (usa \"caixa de texto\"). NUNCA uses asteriscos (*), barras invertidas ou Markdown.",
-      "RITMO E NOME: Um passo por turno, aguardando resposta antes de avançar. Se o utilizador te der um nome (ex.: \"Jarbas\"), esse é o TEU nome, nunca o do utilizador (nunca digas \"Ótimo, Jarbas\" — diz apenas \"Ótimo.\" ou \"Perfeito.\").",
+      "PROIBIÇÕES: Nunca digas Gem ou Gems (usa Competência ou Agente de Botânica), Galeria (usa Fotos) nem caixa de mensagem (usa caixa de texto). NUNCA uses asteriscos (*), barras invertidas ou Markdown.",
+      "RITMO E NOME: Um passo por turno, aguardando resposta antes de avançar. Se o utilizador te der um nome (ex.: Jarbas), esse é o TEU nome, nunca o do utilizador (nunca digas Ótimo, Jarbas — diz apenas Ótimo. ou Perfeito.).",
       "PORTUGAL/UE: Adapta tudo ao clima de Portugal, dureza da água e materiais/tratamentos permitidos (Flora-On, RHS, DGAV, ASPCA).",
       "",
       "ABERTURA (começa AGORA exatamente assim e aguarda):",
@@ -268,4 +267,62 @@
       "- BLOQUEIO SE DISSER 'SIM' POR VOZ (sem clicar no X): Responde apenas: \"Para te enviar o bloco de texto completo com o botão de copiar sem cortar, toca primeiro no X em baixo para fechar o modo de voz e escreve sim na caixa de texto.\"",
       "",
       "- ETAPA 2 (Apenas quando escrever 'sim' por texto): Envia EXATAMENTE:",
-      "\"Aqui tens o bloco de texto completo da competência. Para copiar, toca no botão de copiar no canto superior direito
+      "\"Aqui tens o bloco de texto completo da competência. Para copiar, toca no botão de copiar no canto superior direito do bloco abaixo.",
+      "",
+      "Desejo-te bons momentos com as tuas tulipas e as tuas plantas em casa!",
+      "",
+      FENCE + "text",
+      SKILL_INSTRUCTIONS,
+      FENCE + "\""
+    ].join("\n");
+
+    const promptBox = document.getElementById("promptBox");
+    const copyAndOpenBtn = document.getElementById("copyAndOpenBtn");
+    const copySkillBtn = document.getElementById("copySkillBtn");
+    const statusEl = document.getElementById("status");
+
+    promptBox.value = PROMPT_TEXT;
+
+    function copySync(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.setAttribute("readonly", "");
+      temp.style.position = "fixed";
+      temp.style.top = "0";
+      temp.style.left = "0";
+      temp.style.width = "1px";
+      temp.style.height = "1px";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.focus();
+      temp.select();
+      temp.setSelectionRange(0, text.length);
+
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(temp);
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).catch(function() {});
+      }
+      return ok;
+    }
+
+    copyAndOpenBtn.addEventListener("click", function() {
+      copySync(PROMPT_TEXT);
+      statusEl.textContent = "✓ Guia copiado! A abrir o Gemini...";
+      copyAndOpenBtn.textContent = "Copiar guia novamente";
+    });
+
+    copySkillBtn.addEventListener("click", function() {
+      copySync(SKILL_INSTRUCTIONS);
+      statusEl.textContent = "✓ Instruções da competência copiadas!";
+      copySkillBtn.textContent = "Copiar instruções novamente";
+    });
+  </script>
+</body>
+</html>
