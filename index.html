@@ -380,35 +380,52 @@
     promptBox.value = PROMPT_TEXT;
 
     async function copyToClipboard(text, fallbackEl) {
-      try {
-        await navigator.clipboard.writeText(text);
-        return true;
-      } catch (err) {
-        const temp = document.createElement("textarea");
-        temp.value = text;
-        temp.setAttribute("readonly", "");
-        temp.style.position = "fixed";
-        temp.style.top = "-9999px";
-        document.body.appendChild(temp);
-        temp.focus();
-        temp.select();
-        temp.setSelectionRange(0, temp.value.length);
-        const ok = document.execCommand("copy");
-        document.body.removeChild(temp);
-        if (!ok && fallbackEl) {
-          fallbackEl.focus();
-          fallbackEl.select();
-          fallbackEl.setSelectionRange(0, fallbackEl.value.length);
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {
+          // Segue para o fallback
         }
-        return ok;
       }
+
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.setAttribute("readonly", "");
+      temp.style.position = "fixed";
+      temp.style.top = "0";
+      temp.style.left = "0";
+      temp.style.width = "1px";
+      temp.style.height = "1px";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.focus();
+      temp.select();
+      temp.setSelectionRange(0, text.length);
+
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(temp);
+
+      if (!ok && fallbackEl) {
+        fallbackEl.focus();
+        fallbackEl.select();
+        fallbackEl.setSelectionRange(0, fallbackEl.value.length);
+      }
+      return ok;
     }
 
     copyAndOpenBtn.addEventListener("click", async () => {
       await copyToClipboard(PROMPT_TEXT, promptBox);
-      statusEl.textContent = "✓ Guia copiado! Agora cola na caixa de texto do Gemini.";
+      statusEl.textContent = "✓ Guia copiado! A abrir o Gemini...";
       copyAndOpenBtn.textContent = "Copiar guia novamente";
-      window.location.assign(GEMINI_URL);
+      setTimeout(() => {
+        window.location.assign(GEMINI_URL);
+      }, 150);
     });
 
     copySkillBtn.addEventListener("click", async () => {
